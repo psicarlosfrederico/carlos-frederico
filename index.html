@@ -138,35 +138,41 @@
       </a>
     </nav>
 
-    <!-- SOBRE / FOTO + TEXTO -->
-    <section aria-labelledby="sobre-titulo" class="fade-up d3 mt-12">
-      <div class="relative mx-auto w-full max-w-[320px] aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-gradient-to-b from-[#1F5B78] to-[#13455F] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10">
-        <!-- Foto do Carlos: foto-carlos.jpg na mesma pasta do index.html -->
-        <img src="foto-carlos.jpg" alt="Psicólogo Carlos Frederico"
-             class="absolute inset-0 h-full w-full object-cover object-top"
-             onerror="this.style.display='none'">
-        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#13455F] via-[#13455F]/60 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4">
-          <p class="text-[11px] tracking-[0.2em] uppercase text-ocre font-semibold">Carlos Frederico</p>
-          <p class="text-sm text-white/85 font-light">Psicólogo Clínico</p>
+    <!-- SOBRE -->
+    <section aria-labelledby="sobre-titulo" class="fade-up d3 mt-16 text-center">
+
+      <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-ocre">Sobre</p>
+      <h2 id="sobre-titulo" class="mt-3 text-2xl font-bold tracking-tight">Quem é Carlos Frederico</h2>
+      <div class="mx-auto mt-4 h-px w-12 bg-ocre"></div>
+
+      <!-- Foto com moldura decorativa -->
+      <div class="relative mx-auto mt-10 w-full max-w-[280px]">
+        <div aria-hidden="true" class="absolute -inset-2.5 rounded-[2.25rem] border border-ocre/30"></div>
+        <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#1F5B78] shadow-[0_30px_60px_-24px_rgba(0,0,0,.65)]">
+          <!-- Foto do Carlos: foto-carlos.jpg na mesma pasta do index.html -->
+          <img src="foto-carlos.jpg" alt="Psicólogo Carlos Frederico"
+               class="h-full w-full object-cover object-top"
+               onerror="this.style.display='none'">
         </div>
       </div>
 
-      <div class="mt-8 text-center">
-        <h2 id="sobre-titulo" class="text-xl font-bold tracking-tight">Quem é Carlos Frederico</h2>
-        <div class="mt-4 space-y-4 text-[0.95rem] leading-relaxed text-white/75 font-light text-left">
-          <p>
-            Há 23 anos, o psicólogo Carlos Frederico acompanha pessoas que vivem com o sofrimento que pouca gente enxerga: pensamentos intrusivos que causam culpa, ansiedade que não se explica, exaustão mental e conflitos que aos poucos corroem a família. Sua atuação clínica é guiada por uma ideia simples: entender a mente com rigor científico, mas falar com a clareza e o acolhimento de quem quer, de fato, ajudar.
-          </p>
-          <p>
-            Hoje, atende de forma 100% online, para pacientes de todo o Brasil e do exterior. Seu trabalho parte de uma convicção: ninguém precisa carregar sozinho aquilo que a mente insiste em repetir. Com escuta sem julgamentos e base científica, ele ajuda cada pessoa a encontrar o caminho da "complexidade da mente à arte de viver bem".
-          </p>
-        </div>
+      <p class="mt-6 text-sm font-semibold tracking-wide">Carlos Frederico</p>
+      <p class="text-xs font-light text-white/60 mt-1">Psicólogo Clínico</p>
+
+      <!-- Biografia -->
+      <div class="mx-auto mt-10 max-w-[30rem] space-y-5 text-[0.98rem] leading-[1.8] font-light text-white/80 text-pretty">
+        <p>
+          Há 23 anos, o psicólogo Carlos Frederico acompanha pessoas que vivem com o sofrimento que pouca gente enxerga: pensamentos intrusivos que causam culpa, ansiedade que não se explica, exaustão mental e conflitos que aos poucos corroem a família. Sua atuação clínica é guiada por uma ideia simples: entender a mente com rigor científico, mas falar com a clareza e o acolhimento de quem quer, de fato, ajudar.
+        </p>
+        <p>
+          Hoje, atende de forma 100% online, para pacientes de todo o Brasil e do exterior. Seu trabalho parte de uma convicção: ninguém precisa carregar sozinho aquilo que a mente insiste em repetir. Com escuta sem julgamentos e base científica, ele ajuda cada pessoa a encontrar o caminho da "complexidade da mente à arte de viver bem".
+        </p>
       </div>
+
     </section>
 
     <!-- RODAPÉ -->
-    <footer class="fade-up d4 mt-14 pt-8 border-t border-white/10 text-center">
+    <footer class="fade-up d4 mt-16 pt-10 border-t border-white/10 text-center">
       <!-- Logo: logo-cf.png na mesma pasta. Se não existir, o monograma em texto aparece -->
       <div class="mx-auto h-16 w-16 flex items-center justify-center">
         <img src="logo-cf.png" alt="Logo Carlos Frederico" class="h-full w-full object-contain"
