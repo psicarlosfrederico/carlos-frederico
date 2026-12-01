@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- SEO básico -->
+  <title>Carlos Frederico | Psicólogo Clínico Online</title>
+  <meta name="description" content="Atendimento psicológico online com 23 anos de experiência clínica. Da complexidade da mente à arte de viver bem.">
+  <meta name="author" content="Carlos Frederico">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carlos Frederico | Psicólogo Clínico Online">
+  <meta property="og:description" content="Da complexidade da mente à arte de viver bem. Atendimento 100% online para todo o Brasil e exterior.">
+  <meta property="og:url" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/">
+  <meta property="og:image" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/foto-carlos.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#193D4F">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23193D4F'/><text x='50' y='64' font-family='Georgia,serif' font-style='italic' font-size='46' fill='%23D6892D' text-anchor='middle'>CF</text></svg>">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Montserrat', 'system-ui', 'sans-serif'] },
+          colors: {
+            petroleo: '#193D4F',
+            cinza: '#556066',
+            ocre: '#D6892D',
+            bege: '#F4F2ED'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Ícones Lucide (versão fixada) -->
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top, #245468 0%, #193D4F 55%, #122F3E 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Botões de link: vidro + micro-interação */
+    .link-btn {
+      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+      box-shadow: 0 8px 24px -10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .link-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 16px 36px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .link-btn:active { transform: scale(.98); }
+    .link-btn:focus-visible { outline: 2px solid #D6892D; outline-offset: 3px; }
+    .link-btn .icon-wrap { transition: transform .3s ease, background-color .3s ease; }
+    .link-btn:hover .icon-wrap { transform: rotate(-6deg) scale(1.08); }
+    .link-btn .arrow { transition: transform .3s ease; }
+    .link-btn:hover .arrow { transform: translateX(4px); }
+
+    /* Entrada suave */
+    .fade-up { opacity: 0; transform: translateY(16px); animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    .fade-up.d1 { animation-delay: .1s; }
+    .fade-up.d2 { animation-delay: .25s; }
+    .fade-up.d3 { animation-delay: .4s; }
+    .fade-up.d4 { animation-delay: .55s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white min-h-screen antialiased">
+
+  <div class="mx-auto w-full max-w-[480px] min-h-screen flex flex-col px-5 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
+
+    <!-- BANNER / HEADLINE -->
+    <header class="fade-up d1 text-center pt-6 pb-8">
+      <p class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-ocre mb-5">
+        <span class="h-px w-6 bg-ocre/70"></span>
+        Psicólogo Clínico
+        <span class="h-px w-6 bg-ocre/70"></span>
+      </p>
+
+      <h1 class="text-[1.9rem] leading-[1.15] font-black tracking-tight">
+        Da complexidade da mente
+        <span class="block font-light text-white/90 mt-1">à arte de viver bem.</span>
+      </h1>
+
+      <p class="mt-5 text-[0.95rem] leading-relaxed text-white/75 font-light">
+        23 anos de atuação clínica. Atendimento 100% online para todo o Brasil e exterior.
+      </p>
+    </header>
+
+    <!-- BOTÕES -->
+    <nav aria-label="Links principais" class="fade-up d2 space-y-4">
+
+      <!-- 1. YouTube -->
+      <a href="https://www.youtube.com/@SEU_CANAL" target="_blank" rel="noopener noreferrer"
+         class="link-btn group relative flex items-center gap-4 w-full rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-md px-4 py-4 min-h-[64px]">
+        <span class="icon-wrap flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF0000]/15 text-[#FF4D4D]">
+          <i data-lucide="youtube" class="h-6 w-6"></i>
+        </span>
+        <span class="flex-1 text-left">
+          <span class="block text-[1.02rem] font-semibold">Canal do YouTube</span>
+          <span class="block text-xs font-light text-white/60 mt-0.5">Conteúdos sobre mente e vida</span>
+        </span>
+        <i data-lucide="arrow-right" class="arrow h-5 w-5 text-white/50"></i>
+      </a>
+
+      <!-- 2. Agendamento -->
+      <a href="https://SEU-LINK-DE-AGENDAMENTO" target="_blank" rel="noopener noreferrer"
+         class="link-btn group relative flex items-center gap-4 w-full rounded-2xl bg-gradient-to-r from-ocre to-[#E39A45] text-petroleo px-4 py-4 min-h-[64px] shadow-[0_14px_34px_-12px_rgba(214,137,45,.6)]">
+        <span class="icon-wrap flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-petroleo/15 text-petroleo">
+          <i data-lucide="calendar-check" class="h-6 w-6"></i>
+        </span>
+        <span class="flex-1 text-left">
+          <span class="block text-[1.02rem] font-bold">Agendamento de consultas</span>
+          <span class="block text-xs font-medium text-petroleo/75 mt-0.5">Atendimento online, com horário marcado</span>
+        </span>
+        <i data-lucide="arrow-right" class="arrow h-5 w-5 text-petroleo/70"></i>
+      </a>
+
+      <!-- 3. Pré-venda do Livro -->
+      <a href="https://SEU-LINK-DA-PRE-VENDA" target="_blank" rel="noopener noreferrer"
+         class="link-btn group relative flex items-center gap-4 w-full rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-md px-4 py-4 min-h-[64px]">
+        <span class="icon-wrap flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ocre/20 text-ocre">
+          <i data-lucide="book-open" class="h-6 w-6"></i>
+        </span>
+        <span class="flex-1 text-left">
+          <span class="block text-[1.02rem] font-semibold">Pré-venda do Livro</span>
+          <span class="block text-xs font-light text-white/60 mt-0.5">Garanta seu exemplar antes do lançamento</span>
+        </span>
+        <i data-lucide="arrow-right" class="arrow h-5 w-5 text-white/50"></i>
+      </a>
+    </nav>
+
+    <!-- SOBRE / FOTO + TEXTO -->
+    <section aria-labelledby="sobre-titulo" class="fade-up d3 mt-12">
+      <div class="relative mx-auto w-full max-w-[320px] aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-gradient-to-b from-[#2B5A6E] to-[#193D4F] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/10">
+        <!-- Substitua foto-carlos.jpg pela foto do cliente, na mesma pasta do index.html -->
+        <img src="foto-carlos.jpg" alt="Psicólogo Carlos Frederico"
+             class="absolute inset-0 h-full w-full object-cover object-top"
+             onerror="this.style.display='none'">
+        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#193D4F] via-[#193D4F]/60 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-ocre font-semibold">Carlos Frederico</p>
+          <p class="text-sm text-white/85 font-light">Psicólogo Clínico</p>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <h2 id="sobre-titulo" class="text-xl font-bold tracking-tight">Quem é Carlos Frederico</h2>
+        <div class="mt-4 space-y-4 text-[0.95rem] leading-relaxed text-white/75 font-light text-left">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          </p>
+          <p>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="fade-up d4 mt-14 pt-8 border-t border-white/10 text-center">
+      <!-- Logo textual (substitua pela logo oficial quando disponível) -->
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-ocre/60 text-ocre">
+        <span class="font-serif italic text-lg">CF</span>
+      </div>
+      <p class="mt-4 text-sm font-semibold tracking-wide">Carlos Frederico</p>
+      <p class="text-xs text-white/55 font-light mt-1">Psicólogo Clínico · CRP [inserir número]</p>
+      <p class="mt-6 text-[11px] text-white/40">© 2026 Carlos Frederico. Todos os direitos reservados.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Inicializa os ícones Lucide
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
