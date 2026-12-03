@@ -76,6 +76,9 @@
     .fade-up.d4 { animation-delay: .55s; }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
+    .modal-card { transition: opacity .25s ease, transform .25s ease; }
+    .modal-hidden .modal-card { opacity: 0; transform: translateY(20px) scale(.98); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
     }
@@ -124,18 +127,18 @@
         <i data-lucide="arrow-right" class="arrow h-5 w-5 text-white/50"></i>
       </a>
 
-      <!-- 3. Pré-venda do Livro (substituir SEU-LINK-DA-PRE-VENDA quando tiver o link) -->
-      <a href="https://SEU-LINK-DA-PRE-VENDA" target="_blank" rel="noopener noreferrer"
-         class="link-btn group flex items-center gap-4 w-full rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-md px-4 py-4 min-h-[64px]">
+      <!-- 3. Pré-venda do Livro (abre o popup de cadastro) -->
+      <button type="button" id="abrir-lead"
+         class="link-btn group flex items-center gap-4 w-full rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-md px-4 py-4 min-h-[64px] text-left">
         <span class="icon-wrap flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ocre/20 text-ocre">
           <i data-lucide="book-open" class="h-6 w-6"></i>
         </span>
-        <span class="flex-1 text-left">
+        <span class="flex-1">
           <span class="block text-[1.02rem] font-semibold">Pré-venda do Livro</span>
           <span class="block text-xs font-light text-white/60 mt-0.5">Garanta seu exemplar antes do lançamento</span>
         </span>
         <i data-lucide="arrow-right" class="arrow h-5 w-5 text-white/50"></i>
-      </a>
+      </button>
     </nav>
 
     <!-- SOBRE -->
@@ -185,9 +188,145 @@
 
   </div>
 
+  <!-- POPUP: PRÉ-VENDA DO LIVRO -->
+  <div id="modal-lead" class="modal-hidden fixed inset-0 z-50 hidden items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div id="modal-fundo" class="absolute inset-0 bg-[#0A2A3A]/70 backdrop-blur-sm"></div>
+
+    <div class="modal-card relative w-full max-w-[400px] max-h-[90vh] overflow-y-auto rounded-3xl border border-white/10 bg-[#13455F] p-6 shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
+      <button type="button" id="fechar-lead" aria-label="Fechar"
+              class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-ocre">Pré-venda</p>
+      <h3 id="modal-titulo" class="mt-2 text-xl font-bold tracking-tight">Garanta seu exemplar</h3>
+      <p class="mt-2 text-sm font-light text-white/70">Deixe seus dados e você será avisado sobre a pré-venda.</p>
+
+      <form id="form-lead" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="campo-nome" class="block text-xs font-semibold text-white/80 mb-1.5">Nome</label>
+          <input id="campo-nome" name="nome" type="text" autocomplete="name" required
+                 class="w-full rounded-xl border border-white/15 bg-white/[0.08] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-ocre focus:outline-none focus:ring-2 focus:ring-ocre/30"
+                 placeholder="Seu nome completo">
+        </div>
+        <div>
+          <label for="campo-email" class="block text-xs font-semibold text-white/80 mb-1.5">E-mail</label>
+          <input id="campo-email" name="email" type="email" autocomplete="email" required
+                 class="w-full rounded-xl border border-white/15 bg-white/[0.08] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-ocre focus:outline-none focus:ring-2 focus:ring-ocre/30"
+                 placeholder="seu@email.com">
+        </div>
+        <div>
+          <label for="campo-whatsapp" class="block text-xs font-semibold text-white/80 mb-1.5">WhatsApp</label>
+          <input id="campo-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required
+                 class="w-full rounded-xl border border-white/15 bg-white/[0.08] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-ocre focus:outline-none focus:ring-2 focus:ring-ocre/30"
+                 placeholder="(00) 00000-0000">
+        </div>
+
+        <!-- Consentimento LGPD (obrigatório) -->
+        <label for="campo-consentimento" class="flex items-start gap-3 cursor-pointer">
+          <input id="campo-consentimento" name="consentimento" type="checkbox" required
+                 class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#D6892D]">
+          <span class="text-[11px] leading-relaxed text-white/70">
+            Concordo que o psicólogo Carlos Frederico utilize meu nome, e-mail e WhatsApp apenas para me avisar sobre a pré-venda e o lançamento do livro, conforme a Lei Geral de Proteção de Dados (LGPD). Posso pedir a exclusão dos meus dados a qualquer momento pelo WhatsApp.
+          </span>
+        </label>
+
+        <p id="msg-lead" class="hidden text-sm rounded-xl px-4 py-3"></p>
+
+        <button type="submit" id="botao-enviar"
+                class="w-full rounded-2xl bg-gradient-to-r from-ocre to-[#E39A45] px-4 py-4 text-[#13455F] font-bold shadow-[0_14px_34px_-12px_rgba(214,137,45,.6)] transition hover:brightness-105 active:scale-[.98] disabled:opacity-60">
+          Quero garantir meu exemplar
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
+    // Endpoint do Google Apps Script (já configurado)
+    const ENDPOINT_FORMULARIO = 'https://script.google.com/macros/s/AKfycbxHYcfYviMqzwV2PHHvjWF3FxsBmLiy09odfp-d0EmXijZEJ7IbKjQT8w5PwF8qTDKcBw/exec';
+
     document.addEventListener('DOMContentLoaded', function () {
       if (window.lucide) lucide.createIcons();
+
+      const modal = document.getElementById('modal-lead');
+      const abrir = document.getElementById('abrir-lead');
+      const fechar = document.getElementById('fechar-lead');
+      const fundo = document.getElementById('modal-fundo');
+      const form = document.getElementById('form-lead');
+      const msg = document.getElementById('msg-lead');
+      const botao = document.getElementById('botao-enviar');
+
+      function abrirModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => modal.classList.remove('modal-hidden'));
+        document.body.style.overflow = 'hidden';
+        document.getElementById('campo-nome').focus();
+      }
+
+      function fecharModal() {
+        modal.classList.add('modal-hidden');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 250);
+        document.body.style.overflow = '';
+        abrir.focus();
+      }
+
+      function mostrarMensagem(texto, tipo) {
+        msg.textContent = texto;
+        msg.className = 'text-sm rounded-xl px-4 py-3 ' +
+          (tipo === 'ok' ? 'bg-emerald-400/15 text-emerald-200' : 'bg-red-400/15 text-red-200');
+        msg.classList.remove('hidden');
+      }
+
+      abrir.addEventListener('click', abrirModal);
+      fechar.addEventListener('click', fecharModal);
+      fundo.addEventListener('click', fecharModal);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) fecharModal();
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        msg.classList.add('hidden');
+
+        const nome = form.nome.value.trim();
+        const email = form.email.value.trim();
+        const whatsapp = form.whatsapp.value.trim();
+        const consentimento = form.consentimento.checked;
+
+        if (!nome || !email || !whatsapp) {
+          mostrarMensagem('Preencha todos os campos para continuar.', 'erro');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          mostrarMensagem('Digite um e-mail válido.', 'erro');
+          return;
+        }
+        if (!consentimento) {
+          mostrarMensagem('Para continuar, marque o aceite da LGPD.', 'erro');
+          return;
+        }
+
+        const dados = new URLSearchParams({ nome, email, whatsapp, origem: 'pre-venda-livro' });
+        botao.disabled = true;
+        botao.textContent = 'Enviando...';
+
+        try {
+          // no-cors: o Apps Script não devolve cabeçalhos de permissão, mas o envio chega à planilha
+          await fetch(ENDPOINT_FORMULARIO, { method: 'POST', mode: 'no-cors', body: dados });
+          form.reset();
+          form.classList.add('hidden');
+          mostrarMensagem('Pronto! Seus dados foram recebidos. Você será avisado sobre a pré-venda.', 'ok');
+        } catch (erro) {
+          mostrarMensagem('Não foi possível enviar agora. Tente novamente em instantes.', 'erro');
+        } finally {
+          botao.disabled = false;
+          botao.textContent = 'Quero garantir meu exemplar';
+        }
+      });
     });
   </script>
 </body>
